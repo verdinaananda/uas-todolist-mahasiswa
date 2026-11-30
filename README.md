@@ -10,13 +10,11 @@ Aplikasi To-Do List Mahasiswa merupakan aplikasi sederhana berbasis TypeScript y
 | 2 | Myisha Zayan Aqila | 263140701111065  | @Myisha-07  |
 | 3 | Difenza Rayhan Ahmad Farrosy| 263140701111038  | @Farrosy29 |
 
-## Pembagian Tugas
-| Anggota | Tugas |
-|---|---|
-| Verdina | Fitur Delete, Search, integrasi program, operator, dan penyusunan README |
-| Zayan | Fitur Read, Update, flowchart, serta penyusunan laporan Problem Solving dan Computational Thinkin |
-| Difenza | Setup repository, struktur data, fitur Create, validasi input, dan operator |
-
+##Tabel Kontribusi Anggota
+Nama	NIM	Akun GitHub	Fitur / Bagian yang Dikerjakan	Pull Request Utama
+Verdina Ananda Putri	263140701111060	@verdinaananda	Fitur Delete, Search, integrasi program, operator, penyusunan README	(isi link PR)
+Difenza Rayhan Ahmad Farrosy	263140701111038	@Farrosy29	Setup repository, struktur data, fitur Create, validasi input, operator	(isi link PR)
+Myisha Zayan Aqila	263140701111065	@Myisha-07	Fitur Read, Update, flowchart, laporan Problem Solving dan Computational Thinking	(isi link PR)
 ## Dokumen Proposal Singkat
 
 1. Deskripsi Masalah
