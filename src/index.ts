@@ -1,41 +1,26 @@
-
 import * as readlineSync from "readline-sync";
 
+// bentuk data satu tugas
 interface Tugas {
-  id: string; // Kode unik tugas, contoh: "TGS-001"
-  judul: string; // Nama/judul tugas kuliah
-  mataKuliah: string; // Nama mata kuliah terkait
-  deadline: string; // Tanggal batas waktu, format "YYYY-MM-DD"
-  prioritas: number; // Tingkat prioritas: 1 = Tinggi, 2 = Sedang, 3 = Rendah
-  estimasiJam: number; // Perkiraan waktu pengerjaan (dalam jam)
-  selesai: boolean; // Status: true = selesai, false = belum selesai
+  id: string;
+  judul: string;
+  mataKuliah: string;
+  deadline: string;
+  prioritas: number;
+  estimasiJam: number;
+  selesai: boolean;
 }
 
-let daftarTugas: Tugas[] = [
-  { id: "TGS-001", judul: "Laporan Praktikum Basis Data", mataKuliah: "Basis Data", deadline: "2026-11-29", prioritas: 1, estimasiJam: 4, selesai: false },
-  { id: "TGS-002", judul: "Tugas Kalkulus Integral", mataKuliah: "Kalkulus II", deadline: "2026-12-02", prioritas: 2, estimasiJam: 3, selesai: false },
-  { id: "TGS-003", judul: "Review Jurnal Algoritma", mataKuliah: "Struktur Data", deadline: "2026-11-27", prioritas: 1, estimasiJam: 2, selesai: true },
-  { id: "TGS-004", judul: "Makalah Etika Profesi", mataKuliah: "Etika Profesi TI", deadline: "2026-12-10", prioritas: 3, estimasiJam: 5, selesai: false },
-  { id: "TGS-005", judul: "Latihan Soal Jaringan Komputer", mataKuliah: "Jaringan Komputer", deadline: "2026-11-30", prioritas: 2, estimasiJam: 2, selesai: false },
-];
+const NAMA_APLIKASI = "TO-DO LIST MAHASISWA";
+const JUMLAH_MENU = 6; // menu ke-6 = keluar
 
-const JUMLAH_MENU: number = 6; // banyaknya pilihan fitur
-const NAMA_APLIKASI: string = "To-Do List Mahasiswa";
+// tempat nyimpen semua tugas
+const daftarTugas: Tugas[] = [];
 
-function hitungSisaHari(deadline: string): number {
-  // Operator aritmatika *: membentuk satuan 1 hari dalam milidetik
-  const satuHariMs: number = 1000 * 60 * 60 * 24;
-  const sekarang: Date = new Date();
-  const batasWaktu: Date = new Date(deadline);
+// counter ID, naik terus biar ga kembar walau ada yang dihapus
+let nomorTerakhir: number = 0;
 
-  // Operator aritmatika -: selisih waktu dalam milidetik
-  const selisihMs: number = batasWaktu.getTime() - sekarang.getTime();
-  // Operator aritmatika /: mengubah milidetik menjadi satuan hari
-  const sisaHari: number = selisihMs / satuHariMs;
-
-  return Math.floor(sisaHari);
-}
-
+// ubah angka prioritas jadi teks menggunakan switch
 function getLabelPrioritas(prioritas: number): string {
   let label: string; // "let" karena nilainya ditentukan di dalam switch
 
@@ -56,11 +41,19 @@ function getLabelPrioritas(prioritas: number): string {
   return label;
 }
 
-// Fungsi untuk menentukan status urgensi tugas berdasarkan sisa hari dan status selesai
+// hitung sisa hari dari hari ini sampai deadline
+function hitungSisaHari(deadline: string): number {
+  const hariIni = new Date();
+  const tglDeadline = new Date(deadline);
+  const selisih = tglDeadline.getTime() - hariIni.getTime();
+  return Math.ceil(selisih / (1000 * 60 * 60 * 24));
+}
+
+// fungsi untuk menentukan status urgensi tugas berdasarkan sisa hari dan status selesai
 function getStatusUrgensi(deadline: string, selesai: boolean): string {
   const sisa: number = hitungSisaHari(deadline);
 
-  // Mengecek status selesai dan sisa hari menggunakan operator perbandingan (===, <, <=)
+  // mengecek status selesai dan sisa hari menggunakan operator perbandingan (===, <, <=)
   if (selesai === true) {
     return "Selesai";
   } else if (sisa < 0) {
@@ -72,18 +65,6 @@ function getStatusUrgensi(deadline: string, selesai: boolean): string {
   }
 }
 
-// Fungsi kerangka untuk menampilkan seluruh daftar tugas
-function tampilkanSemuaTugas(): void {
-  console.log("\n[Info] Fitur Read (Lihat Semua Tugas) siap dikembangkan pada Progress 4.");
-}
-
-// Fungsi kerangka untuk mengubah data tugas berdasarkan ID
-function ubahTugasById(id: string): boolean {
-  console.log(`\n[Info] Fitur Update untuk ID ${id} siap dikembangkan pada Progress 5.`);
-  return false;
-}
-
-
 // nampilin satu tugas, dipake Search sama Delete biar ga nulis ulang
 function cetakTugas(tugas: Tugas): void {
   console.log("-------------------------");
@@ -94,11 +75,100 @@ function cetakTugas(tugas: Tugas): void {
   console.log("Prioritas   :", getLabelPrioritas(tugas.prioritas));
   console.log("Estimasi    :", tugas.estimasiJam, "jam");
   console.log("Status      :", tugas.selesai ? "Selesai" : "Belum selesai");
+  console.log("Urgensi     :", getStatusUrgensi(tugas.deadline, tugas.selesai));
+}
+
+// nampilin semua tugas yang ada
+function tampilkanTugas(): void {
+  console.log("\n=== DAFTAR TUGAS ===");
+
+  if (daftarTugas.length === 0) {
+    console.log("Belum ada tugas.");
+    return;
+  }
+
+  for (const tugas of daftarTugas) {
+    cetakTugas(tugas);
+    console.log("Sisa Hari   :", hitungSisaHari(tugas.deadline));
+  }
+}
+
+// nambah tugas baru, sekalian validasi input
+function tambahTugas(): void {
+  console.log("\n=== TAMBAH TUGAS ===");
+
+  const judul = readlineSync.question("Judul tugas: ").trim();
+  const mataKuliah = readlineSync.question("Mata kuliah: ").trim();
+  const deadline = readlineSync.question("Deadline (YYYY-MM-DD): ").trim();
+  const prioritas = Number(readlineSync.question("Prioritas (1 Tinggi, 2 Sedang, 3 Rendah): "));
+  const estimasiJam = Number(readlineSync.question("Estimasi jam pengerjaan: "));
+
+  // cek ada yang kosong atau nggak
+  if (judul === "" || mataKuliah === "" || deadline === "") {
+    console.log("Data tidak boleh kosong!");
+    return;
+  }
+
+  // prioritas cuma boleh 1, 2, atau 3
+  if (prioritas < 1 || prioritas > 3 || !Number.isInteger(prioritas)) {
+    console.log("Prioritas harus 1, 2, atau 3!");
+    return;
+  }
+
+  // estimasi harus angka dan lebih dari 0
+  if (estimasiJam <= 0 || isNaN(estimasiJam)) {
+    console.log("Estimasi jam harus lebih dari 0!");
+    return;
+  }
+
+  // bikin ID otomatis yang unik, contoh: TGS-001
+  nomorTerakhir += 1;
+  const idBaru = "TGS-" + String(nomorTerakhir).padStart(3, "0");
+
+  const tugasBaru: Tugas = {
+    id: idBaru,
+    judul: judul,
+    mataKuliah: mataKuliah,
+    deadline: deadline,
+    prioritas: prioritas,
+    estimasiJam: estimasiJam,
+    selesai: false,
+  };
+
+  daftarTugas.push(tugasBaru);
+  console.log("Tugas berhasil ditambahkan dengan ID:", idBaru);
+}
+
+// tandain tugas jadi selesai berdasarkan ID
+function tandaiSelesai(): void {
+  console.log("\n=== SELESAIKAN TUGAS ===");
+
+  if (daftarTugas.length === 0) {
+    console.log("Belum ada tugas.");
+    return;
+  }
+
+  const id = readlineSync.question("Masukkan ID tugas: ").trim().toUpperCase();
+  const index = daftarTugas.findIndex((tugas) => tugas.id === id);
+
+  if (index === -1) {
+    console.log("Tugas tidak ditemukan!");
+    return;
+  }
+
+  daftarTugas[index].selesai = true;
+  console.log("Tugas berhasil ditandai selesai!");
 }
 
 // Delete: hapus tugas lewat ID, pake konfirmasi Y/N
 function hapusTugas(): void {
   console.log("\n=== HAPUS TUGAS ===");
+
+  // kalau belum ada data, ga usah lanjut
+  if (daftarTugas.length === 0) {
+    console.log("Belum ada tugas.");
+    return;
+  }
 
   const id: string = readlineSync.question("Masukkan ID tugas: ").trim().toUpperCase();
   const index: number = daftarTugas.findIndex((tugas) => tugas.id === id);
@@ -126,6 +196,12 @@ function hapusTugas(): void {
 // Search: cari lewat kata kunci + filter status, terus tampilin jumlah hasil
 function cariTugas(): void {
   console.log("\n=== CARI TUGAS ===");
+
+  // kalau belum ada data, ga usah lanjut
+  if (daftarTugas.length === 0) {
+    console.log("Belum ada tugas.");
+    return;
+  }
 
   const keyword: string = readlineSync.question("Kata kunci (judul / mata kuliah): ").trim().toLowerCase();
   if (keyword === "") {
@@ -174,3 +250,47 @@ function cariTugas(): void {
   console.log("Ditemukan " + jumlahCocok + " tugas.");
   console.log("Total estimasi: " + totalJam + " jam (" + hariKerja + " hari kerja " + sisaJam + " jam)");
 }
+
+// menu utama, ngulang terus sampe pilih keluar
+function main(): void {
+  let pilihan: number;
+
+  do {
+    console.log("\n================================");
+    console.log("   " + NAMA_APLIKASI);
+    console.log("================================");
+    console.log("1. Lihat daftar tugas");
+    console.log("2. Tambah tugas");
+    console.log("3. Tandai tugas selesai");
+    console.log("4. Hapus tugas");
+    console.log("5. Cari tugas");
+    console.log("6. Keluar");
+
+    pilihan = Number(readlineSync.question("Pilih menu: "));
+
+    switch (pilihan) {
+      case 1:
+        tampilkanTugas();
+        break;
+      case 2:
+        tambahTugas();
+        break;
+      case 3:
+        tandaiSelesai();
+        break;
+      case 4:
+        hapusTugas();
+        break;
+      case 5:
+        cariTugas();
+        break;
+      case 6:
+        console.log("Terima kasih telah menggunakan To-Do List Mahasiswa!");
+        break;
+      default:
+        console.log("Pilihan tidak valid!");
+    }
+  } while (pilihan !== JUMLAH_MENU);
+}
+
+main();
