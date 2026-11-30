@@ -14,7 +14,7 @@ Aplikasi To-Do List Mahasiswa merupakan aplikasi sederhana berbasis TypeScript y
 | Anggota | Tugas |
 |---|---|
 | Verdina | Fitur Delete, Search, integrasi program, operator, dan penyusunan README |
-| Zayan | Fitur Read, Update, flowchart, serta penyusunan laporan Problem Solving dan Computational Thinkin |
+| Zayan | Fitur Read, Update, flowchart, serta penyusunan laporan Problem Solving dan Computational Thinking|
 | Difenza | Setup repository, struktur data, fitur Create, validasi input, dan operator |
 
 ## Dokumen Proposal Singkat
