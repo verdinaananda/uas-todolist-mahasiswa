@@ -10,13 +10,20 @@ Aplikasi To-Do List Mahasiswa merupakan aplikasi sederhana berbasis TypeScript y
 | 2 | Myisha Zayan Aqila | 263140701111065  | @Myisha-07  |
 | 3 | Difenza Rayhan Ahmad Farrosy| 263140701111038  | @Farrosy29 |
 
-## Pembagian Tugas
-| Anggota | Tugas |
-|---|---|
-| Verdina | Fitur Delete, Search, integrasi program, operator, dan penyusunan README |
-| Zayan | Fitur Read, Update, flowchart, serta penyusunan laporan Problem Solving dan Computational Thinking|
-| Difenza | Setup repository, struktur data, fitur Create, validasi input, dan operator |
+## Tabel Kontribusi Anggota
 
+| Nama | NIM | GitHub | Fitur / Bagian | Pull Request Utama |
+|---|---|---|---|---|
+| Verdina Ananda Putri | 263140701111060 | @verdinaananda | Delete, Search, integrasi program, operator, penyusunan README | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/4 |
+| Difenza Rayhan Ahmad Farrosy | 263140701111038 | @Farrosy29 | Setup repository, struktur data, Create, validasi input, operator | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/3 |
+| Myisha Zayan Aqila | 263140701111065 | @Myisha-07 | Read, Update, flowchart, laporan Problem Solving dan CT | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/2 |
+
+## Cara Menjalankan
+
+1. `git clone https://github.com/verdinaananda/uas-todolist-mahasiswa.git`
+2. `cd uas-todolist-mahasiswa`
+3. `npm install`
+4. `npx ts-node src/index.ts`
 ## Dokumen Proposal Singkat
 
 1. Deskripsi Masalah
