@@ -18,12 +18,21 @@ Aplikasi To-Do List Mahasiswa merupakan aplikasi sederhana berbasis TypeScript y
 | Difenza Rayhan Ahmad Farrosy | 263140701111038 | @Farrosy29 | Setup repository, struktur data, Create, validasi input, operator | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/3 |
 | Myisha Zayan Aqila | 263140701111065 | @Myisha-07 | Read, Update, flowchart, laporan Problem Solving dan CT | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/2 |
 
+## Fitur
+- [x] Tambah tugas (validasi input & ID unik) — Progress 3
+- [x] Lihat semua tugas — Progress 2
+- [ ] Ubah tugas — Progress 5
+- [ ] Hapus tugas — Progress 5
+- [ ] Cari tugas — Progress 6
+- [ ] Rekap tugas — Progress 6
+
 ## Cara Menjalankan
 
 1. `git clone https://github.com/verdinaananda/uas-todolist-mahasiswa.git`
 2. `cd uas-todolist-mahasiswa`
 3. `npm install`
 4. `npx ts-node src/index.ts`
+
 ## Dokumen Proposal Singkat
 
 1. Deskripsi Masalah
@@ -45,13 +54,13 @@ Aplikasi ini dibuat untuk mempermudah mahasiswa dalam mengatur tugas kuliah agar
 
 4. Entitas Data & Properti (`Tugas`)
 Data disimpan di dalam memori menggunakan struktur *array of object* (`Tugas[]`) dengan properti sebagai berikut:
-* `id` (`string`): Kode unik tugas (contoh: `"TGS-001"`).
-* `judul` (`string`): Nama atau judul tugas kuliah.
-* `mataKuliah` (`string`): Nama mata kuliah terkait.
-* `deadline` (`string`): Tanggal batas waktu pengumpulan tugas (contoh: `"2026-11-30"`).
-* `prioritas` (`number`): Tingkat prioritas tugas (`1` = Tinggi, `2` = Sedang, `3` = Rendah).
-* `estimasiJam` (`number`): Perkiraan waktu pengerjaan tugas dalam satuan jam.
-* `selesai` (`boolean`): Status penyelesaian tugas (`true` = Selesai, `false` = Belum Selesai).
+- `id` (`string`): Kode unik tugas (contoh: `"TGS-001"`).
+- `judul` (`string`): Nama atau judul tugas kuliah.
+- `mataKuliah` (`string`): Nama mata kuliah terkait.
+- `deadline` (`string`): Tanggal batas waktu pengumpulan tugas (contoh: `"2026-11-30"`).
+- `prioritas` (`number`): Tingkat prioritas tugas (`1` = Tinggi, `2` = Sedang, `3` = Rendah).
+- `estimasiJam` (`number`): Perkiraan waktu pengerjaan tugas dalam satuan jam.
+- `selesai` (`boolean`): Status penyelesaian tugas (`true` = Selesai, `false` = Belum Selesai).
 
 5. Teknologi yang Digunakan
 - TypeScript
@@ -60,7 +69,7 @@ Data disimpan di dalam memori menggunakan struktur *array of object* (`Tugas[]`)
 - GitHub
 
 6. Progress Pengerjaan
-- Pembuatan repository GitHub
-- Penyusunan README dan pembagian tugas
-- Perencanaan fitur aplikasi
-- Persiapan pembuatan program
+- [x] Pembuatan repository GitHub & penyusunan README
+- [x] Perencanaan fitur aplikasi & struktur data (`Tugas`)
+- [x] Fitur Lihat Semua Tugas (Read) — Progress 2
+- [x] Fitur Tambah Tugas (Create) dengan validasi input & ID unik — Progress 3
