@@ -377,31 +377,42 @@ function menuUbahTugas(): void {
 }
 
 // FITUR DELETE: HAPUS TUGAS
+// Fungsi tanpa parameter dan tanpa return (void)
 function hapusTugas(): void {
   console.log("\n=== HAPUS TUGAS ===");
 
+  // kalau datanya kosong, nggak ada yang bisa dihapus
   if (daftarTugas.length === 0) {
-    console.log("Belum ada tugas.");
+    console.log("Belum ada data tugas yang bisa dihapus.");
     return;
   }
 
-  // Baca ID dan cari posisinya di array dengan findIndex
+  // baca ID, terus cari posisinya pakai cariIndexTugas yang udah ada
   const id: string = readlineSync.question("Masukkan ID tugas: ").trim().toUpperCase();
-  const index: number = daftarTugas.findIndex((tugas) => tugas.id === id);
+  const index: number = cariIndexTugas(daftarTugas, id);
 
+  // ID nggak ketemu, langsung berhenti
   if (index === -1) {
-    console.log("Tugas dengan ID " + id + " tidak ditemukan!");
+    console.log(`Tugas dengan ID "${id}" tidak ditemukan.`);
     return;
   }
 
-  cetakDetailTugas(daftarTugas[index]);
-  // Konfirmasi Y/N sebelum menghapus
+  // tampilin dulu tugas yang mau dihapus biar nggak salah hapus
+  const tugas: Tugas = daftarTugas[index];
+  cetakDetailTugas(tugas);
+
+  // kasih peringatan kalau tugasnya belum selesai
+  if (!tugas.selesai) {
+    console.log("Peringatan: tugas ini belum selesai!");
+  }
+
+  // konfirmasi Y/N sebelum beneran dihapus
   const konfirmasi: string = readlineSync.question("Yakin mau hapus? (Y/N): ").trim().toUpperCase();
 
-  // Y: hapus dengan splice, N: batal, selain itu: batal
   if (konfirmasi === "Y") {
+    // splice(index, 1): buang 1 elemen di posisi index, array otomatis menyusut
     daftarTugas.splice(index, 1);
-    console.log("Tugas " + id + " berhasil dihapus!");
+    console.log(`Tugas ${id} berhasil dihapus! Sisa ${daftarTugas.length} tugas.`);
   } else if (konfirmasi === "N") {
     console.log("Penghapusan dibatalkan.");
   } else {
