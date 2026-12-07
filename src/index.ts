@@ -24,7 +24,7 @@ let daftarTugas: Tugas[] = [
 // Nomor urut ID terakhir yang dipakai (berubah saat tugas ditambah)
 let nomorTerakhir: number = 5;
 // Nilai tetap: jumlah pilihan menu
-const JUMLAH_MENU: number = 6; // banyaknya pilihan fitur (tidak termasuk keluar)
+const JUMLAH_MENU: number = 5; // banyaknya pilihan fitur (tidak termasuk keluar)
 // Nilai tetap: nama aplikasi untuk judul menu
 const NAMA_APLIKASI: string = "To-Do List Mahasiswa";
 
@@ -38,7 +38,6 @@ function tampilkanMenuUtama(): void {
   console.log("3. Ubah Tugas");
   console.log("4. Hapus Tugas");
   console.log("5. Cari Tugas");
-  console.log("6. Rekap Tugas");
   console.log("0. Keluar");
   console.log("==============================================");
 }
@@ -84,6 +83,7 @@ function getLabelPrioritas(prioritas: number): string {
       break;
     default:
       label = "Tidak diketahui";
+      break; // break di default juga, biar rapi dan sesuai ketentuan
   }
 
   return label;
@@ -507,7 +507,7 @@ do {
     if (pilihan < 0 || pilihan > JUMLAH_MENU) {
       console.log(`Menu tidak tersedia. Masukkan angka 0 sampai ${JUMLAH_MENU}.`);
     } else {
-      // Jalankan fitur sesuai pilihan menu (case 1-6 dan 0 untuk keluar)
+      // Jalankan fitur sesuai pilihan menu (case 1-5 dan 0 untuk keluar)
       switch (pilihan) {
         case 1:
           tambahTugas();
@@ -534,9 +534,6 @@ do {
           break;
         case 5:
           cariTugas();
-          break;
-        case 6:
-          console.log("\n[Fitur Rekap Tugas - Progress 6]");
           break;
         case 0:
           console.log("\nTerima kasih! Sampai jumpa!");
