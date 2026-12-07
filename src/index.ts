@@ -84,6 +84,7 @@ function getLabelPrioritas(prioritas: number): string {
       break;
     default:
       label = "Tidak diketahui";
+      break; // break di default juga, biar rapi dan sesuai ketentuan
   }
 
   return label;
@@ -377,31 +378,42 @@ function menuUbahTugas(): void {
 }
 
 // FITUR DELETE: HAPUS TUGAS
+// Fungsi tanpa parameter dan tanpa return (void)
 function hapusTugas(): void {
   console.log("\n=== HAPUS TUGAS ===");
 
+  // kalau datanya kosong, nggak ada yang bisa dihapus
   if (daftarTugas.length === 0) {
-    console.log("Belum ada tugas.");
+    console.log("Belum ada data tugas yang bisa dihapus.");
     return;
   }
 
-  // Baca ID dan cari posisinya di array dengan findIndex
+  // baca ID, terus cari posisinya pakai cariIndexTugas yang udah ada
   const id: string = readlineSync.question("Masukkan ID tugas: ").trim().toUpperCase();
-  const index: number = daftarTugas.findIndex((tugas) => tugas.id === id);
+  const index: number = cariIndexTugas(daftarTugas, id);
 
+  // ID nggak ketemu, langsung berhenti
   if (index === -1) {
-    console.log("Tugas dengan ID " + id + " tidak ditemukan!");
+    console.log(`Tugas dengan ID "${id}" tidak ditemukan.`);
     return;
   }
 
-  cetakDetailTugas(daftarTugas[index]);
-  // Konfirmasi Y/N sebelum menghapus
+  // tampilin dulu tugas yang mau dihapus biar nggak salah hapus
+  const tugas: Tugas = daftarTugas[index];
+  cetakDetailTugas(tugas);
+
+  // kasih peringatan kalau tugasnya belum selesai
+  if (!tugas.selesai) {
+    console.log("Peringatan: tugas ini belum selesai!");
+  }
+
+  // konfirmasi Y/N sebelum beneran dihapus
   const konfirmasi: string = readlineSync.question("Yakin mau hapus? (Y/N): ").trim().toUpperCase();
 
-  // Y: hapus dengan splice, N: batal, selain itu: batal
   if (konfirmasi === "Y") {
+    // splice(index, 1): buang 1 elemen di posisi index, array otomatis menyusut
     daftarTugas.splice(index, 1);
-    console.log("Tugas " + id + " berhasil dihapus!");
+    console.log(`Tugas ${id} berhasil dihapus! Sisa ${daftarTugas.length} tugas.`);
   } else if (konfirmasi === "N") {
     console.log("Penghapusan dibatalkan.");
   } else {
@@ -472,6 +484,61 @@ function cariTugas(): void {
   console.log("Total estimasi: " + totalJam + " jam (" + hariKerja + " hari kerja " + sisaJam + " jam)");
 }
 
+// FITUR REKAP: REKAPITULASI & STATISTIK TUGAS
+function rekapTugas(): void {
+  console.log("\n=== REKAP TUGAS ===");
+
+  // Cek jika daftar tugas masih kosong
+  if (daftarTugas.length === 0) {
+    console.log("Belum ada data tugas untuk direkap.");
+    return;
+  }
+
+  let totalTugas: number = daftarTugas.length;
+  let jumlahSelesai: number = 0;
+  let jumlahBelumSelesai: number = 0;
+  let jumlahTerlambat: number = 0;
+  let jumlahMendesak: number = 0;
+  let jumlahAman: number = 0;
+  let totalJamBelumSelesai: number = 0;
+
+  // Hitung statistik setiap tugas
+  for (const tugas of daftarTugas) {
+    if (tugas.selesai) {
+      jumlahSelesai += 1;
+    } else {
+      jumlahBelumSelesai += 1;
+      totalJamBelumSelesai += tugas.estimasiJam;
+
+      // Cek urgensi untuk tugas yang belum selesai
+      const urgensi: string = getStatusUrgensi(tugas.deadline, tugas.selesai);
+      if (urgensi === "Terlambat") {
+        jumlahTerlambat += 1;
+      } else if (urgensi === "Mendesak") {
+        jumlahMendesak += 1;
+      } else {
+        jumlahAman += 1;
+      }
+    }
+  }
+
+  // Hitung persentase penyelesaian tugas
+  const persentaseSelesai: number = Math.round((jumlahSelesai / totalTugas) * 100);
+
+  console.log("----------------------------------------------");
+  console.log(`Total Semua Tugas   : ${totalTugas} tugas`);
+  console.log(`Sudah Selesai       : ${jumlahSelesai} tugas (${persentaseSelesai}%)`);
+  console.log(`Belum Selesai       : ${jumlahBelumSelesai} tugas`);
+  console.log("----------------------------------------------");
+  console.log("Rincian Tugas Belum Selesai (Berdasarkan Urgensi):");
+  console.log(`- Terlambat         : ${jumlahTerlambat} tugas`);
+  console.log(`- Mendesak (<=2 hr) : ${jumlahMendesak} tugas`);
+  console.log(`- Aman              : ${jumlahAman} tugas`);
+  console.log("----------------------------------------------");
+  console.log(`Sisa Beban Kerja    : ${totalJamBelumSelesai} jam pengerjaan`);
+  console.log("==============================================");
+}
+
 // MENU UTAMA
 console.log(`Selamat datang di ${NAMA_APLIKASI}!`);
 
@@ -496,7 +563,7 @@ do {
     if (pilihan < 0 || pilihan > JUMLAH_MENU) {
       console.log(`Menu tidak tersedia. Masukkan angka 0 sampai ${JUMLAH_MENU}.`);
     } else {
-      // Jalankan fitur sesuai pilihan menu (case 1-6 dan 0 untuk keluar)
+      // Jalankan fitur sesuai pilihan menu (case 1-5 dan 0 untuk keluar)
       switch (pilihan) {
         case 1:
           tambahTugas();
@@ -525,7 +592,7 @@ do {
           cariTugas();
           break;
         case 6:
-          console.log("\n[Fitur Rekap Tugas - Progress 6]");
+          rekapTugas();
           break;
         case 0:
           console.log("\nTerima kasih! Sampai jumpa!");
