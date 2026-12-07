@@ -20,7 +20,7 @@ Aplikasi To-Do List Mahasiswa merupakan aplikasi sederhana berbasis TypeScript y
 
 ## Fitur
 - [x] Tambah tugas (validasi input & ID unik) — Progress 3
-- [x] Lihat semua tugas — Progress 2
+- [x] Lihat semua tugas — Progress 4
 - [x] Ubah tugas — Progress 5
 - [x] Hapus tugas — Progress 5
 - [x] Cari tugas — Progress 6
@@ -71,5 +71,8 @@ Data disimpan di dalam memori menggunakan struktur *array of object* (`Tugas[]`)
 6. Progress Pengerjaan
 - [x] Pembuatan repository GitHub & penyusunan README
 - [x] Perencanaan fitur aplikasi & struktur data (`Tugas`)
-- [x] Fitur Lihat Semua Tugas (Read) — Progress 2
+- [x] Kerangka menu utama & struktur data - Progress 2
 - [x] Fitur Tambah Tugas (Create) dengan validasi input & ID unik — Progress 3
+- [x] Fitur Lihat Semua Tugas & Detail berdasarkan ID (Read) - Progress 4
+- [x] Fitur Ubah Tugas (Update) dan Hapus Tugas (Delete) - Progress 5
+- [x] Fitur Cari Tugas (Search) dan Rekap Tugas - Progress 6
