@@ -24,7 +24,7 @@ let daftarTugas: Tugas[] = [
 // Nomor urut ID terakhir yang dipakai (berubah saat tugas ditambah)
 let nomorTerakhir: number = 5;
 // Nilai tetap: jumlah pilihan menu
-const JUMLAH_MENU: number = 5; // banyaknya pilihan fitur (tidak termasuk keluar)
+const JUMLAH_MENU: number = 6; // banyaknya pilihan fitur (tidak termasuk keluar)
 // Nilai tetap: nama aplikasi untuk judul menu
 const NAMA_APLIKASI: string = "To-Do List Mahasiswa";
 
@@ -38,6 +38,7 @@ function tampilkanMenuUtama(): void {
   console.log("3. Ubah Tugas");
   console.log("4. Hapus Tugas");
   console.log("5. Cari Tugas");
+  console.log("6. Rekap Tugas");
   console.log("0. Keluar");
   console.log("==============================================");
 }
@@ -483,6 +484,61 @@ function cariTugas(): void {
   console.log("Total estimasi: " + totalJam + " jam (" + hariKerja + " hari kerja " + sisaJam + " jam)");
 }
 
+// FITUR REKAP: REKAPITULASI & STATISTIK TUGAS
+function rekapTugas(): void {
+  console.log("\n=== REKAP TUGAS ===");
+
+  // Cek jika daftar tugas masih kosong
+  if (daftarTugas.length === 0) {
+    console.log("Belum ada data tugas untuk direkap.");
+    return;
+  }
+
+  let totalTugas: number = daftarTugas.length;
+  let jumlahSelesai: number = 0;
+  let jumlahBelumSelesai: number = 0;
+  let jumlahTerlambat: number = 0;
+  let jumlahMendesak: number = 0;
+  let jumlahAman: number = 0;
+  let totalJamBelumSelesai: number = 0;
+
+  // Hitung statistik setiap tugas
+  for (const tugas of daftarTugas) {
+    if (tugas.selesai) {
+      jumlahSelesai += 1;
+    } else {
+      jumlahBelumSelesai += 1;
+      totalJamBelumSelesai += tugas.estimasiJam;
+
+      // Cek urgensi untuk tugas yang belum selesai
+      const urgensi: string = getStatusUrgensi(tugas.deadline, tugas.selesai);
+      if (urgensi === "Terlambat") {
+        jumlahTerlambat += 1;
+      } else if (urgensi === "Mendesak") {
+        jumlahMendesak += 1;
+      } else {
+        jumlahAman += 1;
+      }
+    }
+  }
+
+  // Hitung persentase penyelesaian tugas
+  const persentaseSelesai: number = Math.round((jumlahSelesai / totalTugas) * 100);
+
+  console.log("----------------------------------------------");
+  console.log(`Total Semua Tugas   : ${totalTugas} tugas`);
+  console.log(`Sudah Selesai       : ${jumlahSelesai} tugas (${persentaseSelesai}%)`);
+  console.log(`Belum Selesai       : ${jumlahBelumSelesai} tugas`);
+  console.log("----------------------------------------------");
+  console.log("Rincian Tugas Belum Selesai (Berdasarkan Urgensi):");
+  console.log(`- Terlambat         : ${jumlahTerlambat} tugas`);
+  console.log(`- Mendesak (<=2 hr) : ${jumlahMendesak} tugas`);
+  console.log(`- Aman              : ${jumlahAman} tugas`);
+  console.log("----------------------------------------------");
+  console.log(`Sisa Beban Kerja    : ${totalJamBelumSelesai} jam pengerjaan`);
+  console.log("==============================================");
+}
+
 // MENU UTAMA
 console.log(`Selamat datang di ${NAMA_APLIKASI}!`);
 
@@ -534,6 +590,9 @@ do {
           break;
         case 5:
           cariTugas();
+          break;
+        case 6:
+          rekapTugas();
           break;
         case 0:
           console.log("\nTerima kasih! Sampai jumpa!");
