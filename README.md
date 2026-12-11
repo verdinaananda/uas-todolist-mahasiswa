@@ -35,6 +35,7 @@ Aplikasi To-Do List Mahasiswa merupakan aplikasi sederhana berbasis TypeScript y
 
 ## Screenshot
 
+<img width="925" height="506" alt="image" src="https://github.com/user-attachments/assets/88376fdf-c49d-4575-95bf-f5625275cd93" />
 
 
 ## Dokumen Proposal Singkat
