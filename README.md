@@ -14,9 +14,9 @@ Aplikasi To-Do List Mahasiswa merupakan aplikasi sederhana berbasis TypeScript y
 
 | Nama | NIM | GitHub | Fitur / Bagian | Pull Request Utama |
 |---|---|---|---|---|
-| Verdina Ananda Putri | 263140701111060 | @verdinaananda | Delete, Search, integrasi program, operator, penyusunan README | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/4 |
-| Difenza Rayhan Ahmad Farrosy | 263140701111038 | @Farrosy29 | Setup repository, struktur data, Create, validasi input, operator | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/3 |
-| Myisha Zayan Aqila | 263140701111065 | @Myisha-07 | Read, Update, Rekap Tugas, flowchart, laporan Problem Solving dan CT | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/2 |
+| Verdina Ananda Putri | 263140701111060 | @verdinaananda | Delete, Search, integrasi program, operator, penyusunan README | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/17 |
+| Difenza Rayhan Ahmad Farrosy | 263140701111038 | @Farrosy29 | Setup repository, struktur data, Create, validasi input, operator | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/16 |
+| Myisha Zayan Aqila | 263140701111065 | @Myisha-07 | Read, Update, Rekap Tugas, flowchart, laporan Problem Solving dan CT | https://github.com/verdinaananda/uas-todolist-mahasiswa/pull/14 |
 
 ## Fitur
 - [x] Tambah tugas (validasi input & ID unik) — Progress 3
@@ -32,6 +32,10 @@ Aplikasi To-Do List Mahasiswa merupakan aplikasi sederhana berbasis TypeScript y
 2. `cd uas-todolist-mahasiswa`
 3. `npm install`
 4. `npx ts-node src/index.ts`
+
+## Screenshot
+
+
 
 ## Dokumen Proposal Singkat
 
@@ -76,3 +80,4 @@ Data disimpan di dalam memori menggunakan struktur *array of object* (`Tugas[]`)
 - [x] Fitur Lihat Semua Tugas & Detail berdasarkan ID (Read) - Progress 4
 - [x] Fitur Ubah Tugas (Update) dan Hapus Tugas (Delete) - Progress 5
 - [x] Fitur Cari Tugas (Search) dan Rekap Tugas - Progress 6
+- [x] Finalisasi program, laporan, dan README - Progress 7
